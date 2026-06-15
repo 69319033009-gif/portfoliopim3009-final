@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. การตั้งค่าพื้นฐาน (General & Theme) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth; /* ลูกเล่นการเลื่อนหน้าจอแบบนุ่มนวล */
+        }
+        body {
+            font-family: 'Anuphan', sans-serif; /* ฟอนต์สไตล์มินิมอล sans-serif */
+            background-color: #FDFBF7; /* โทนสีหลัก: ครีม */
+            color: #8D6E63; /* โทนสีตัวอักษรหลัก: น้ำตาลอบอุ่น */
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* แอนิเมชัน Fade-in เบา ๆ เมื่อโหลดหน้าจอ */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-section {
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        /* --- 2. ส่วนหัว (Header) & เมนูนำทาง --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(253, 251, 247, 0.9); /* ครีมโปร่งแสง */
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(141, 110, 99, 0.1);
+        }
+        .logo {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #8D6E63;
+        }
+        nav a {
+            text-decoration: none;
+            color: #8D6E63;
+            margin-left: 25px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #FFD1B6; /* สีส้มพีชเมื่อ Hover */
+        }
+
+        /* การตั้งค่า Layout ส่วนกลาง */
+        section {
+            padding: 140px 20px 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #8D6E63;
+        }
+
+        /* --- ส่วนที่ 1: Hero (แนะนำตัวสั้น ๆ + รูปโปรไฟล์) --- */
+        #home {
+            text-align: center;
+            align-items: center;
+            background: linear-gradient(180deg, #FDFBF7 0%, #EFEBE4 100%);
+            max-width: 100%;
+            width: 100%;
+        }
+        .hero-content {
+            max-width: 700px;
+            animation: fadeIn 1.2s ease-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* ตกแต่งรูปโปรไฟล์วงกลมแบบมีมิติอบอุ่น */
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%; /* ทำรูปเป็นวงกลม */
+            object-fit: cover; /* บีบรูปให้พอดีไม่เบี้ยว */
+            border: 6px solid #FFFFFF;
+            box-shadow: 0 8px 24px rgba(141, 110, 99, 0.15);
+            margin-bottom: 25px;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #8D6E63;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #8D6E63;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        /* --- ส่วนที่ 2: ทักษะ (Skills) --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+        .skill-card {
+            background-color: #FFFFFF;
+            border: 1px solid rgba(141, 110, 99, 0.1);
+            padding: 30px;
+            text-align: center;
+            border-radius: 16px; /* ขอบมุมมน (Rounded corners) แบบ 2xl */
+            box-shadow: 0 4px 12px rgba(141, 110, 99, 0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(141, 110, 99, 0.08);
+        }
+        .skill-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #8D6E63;
+        }
+
+        /* --- ส่วนที่ 3: ประสบการณ์ (Experience) --- */
+        #experience {
+            background-color: #EFEBE4;
+            max-width: 100%;
+            width: 100%;
+        }
+        .experience-container {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .timeline {
+            position: relative;
+            border-left: 2px solid rgba(141, 110, 99, 0.2);
+            padding-left: 30px;
+            margin-left: 10px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -37px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #FFD1B6;
+            border: 2px solid #EFEBE4;
+        }
+        .timeline-date {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #FFD1B6;
+            margin-bottom: 5px;
+        }
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .timeline-desc {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        /* --- ส่วนที่ 4: ผลงาน (Portfolio) --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+        .portfolio-card {
+            background-color: #FFFFFF;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(141, 110, 99, 0.03);
+            border: 1px solid rgba(141, 110, 99, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+        }
+        .portfolio-img {
+            width: 100%;
+            height: 220px;
+            background-color: #EFEBE4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(141, 110, 99, 0.5);
+            font-size: 0.9rem;
+        }
+        .portfolio-info {
+            padding: 25px;
+        }
+        .portfolio-info h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #8D6E63;
+        }
+        .portfolio-info p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        .ghost-btn {
+            display: inline-block;
+            padding: 8px 18px;
+            border: 1.5px solid #8D6E63;
+            background-color: transparent;
+            color: #8D6E63;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .ghost-btn:hover {
+            background-color: #8D6E63;
+            color: #FDFBF7;
+        }
+
+        /* --- ส่วนที่ 5: ติดต่อฉัน (Contact) --- */
+        #contact {
+            background-color: #8D6E63;
+            color: #FDFBF7;
+            max-width: 100%;
+            width: 100%;
+        }
+        #contact .section-title {
+            color: #FDFBF7;
+        }
+        .contact-container {
+            max-width: 550px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-group input, .form-group textarea {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(253, 251, 247, 0.2);
+            background-color: rgba(253, 251, 247, 0.1);
+            color: #FDFBF7;
+            font-family: 'Anuphan', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .form-group input::placeholder, .form-group textarea::placeholder {
+            color: rgba(253, 251, 247, 0.5);
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #FFD1B6;
+        }
+        .cta-btn {
+            background-color: #FFD1B6;
+            color: #8D6E63;
+            border: none;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-top: 10px;
+        }
+        .cta-btn:hover {
+            background-color: #EFEBE4;
+            transform: translateY(-2px);
+        }
+
+        /* การรองรับหน้าจอมือถือ */
+        @media (max-width: 768px) {
+            header { padding: 20px; }
+            nav a { margin-left: 15px; font-size: 0.85rem; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .profile-img { width: 130px; height: 130px; }
+            section { padding: 120px 20px 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">MyPortfolio.</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="hero-content">
+            <img src="S__5513220.jpg" alt="รูปโปรไฟล์" class="profile-img">
+            
+            <h1>นางสาวพิมชนก เอี่ยมสำอางค์</h1>
+            <p>ปวส.1</p>
+            <p>สาขา:คอมพิวเตอร์โปรแกรมเมอร์</p>
+        </div>
+    </section>
+
+    <section id="skills" class="fade-in-section">
+        <h2 class="section-title">My Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>UI/UX Design</h3>
+            </div>
+            <div class="skill-card">
+                <h3>Web Development</h3>
+            </div>
+            <div class="skill-card">
+                <h3>Brand Identity</h3>
+            </div>
+            <div class="skill-card">
+                <h3>Responsive Design</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="experience-container">
+            <h2 class="section-title">Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2024 - ปัจจุบัน</div>
+                    <h3 class="timeline-title">Senior UI/UX Designer</h3>
+                    <p class="timeline-desc">ดูแลการออกแบบระบบเว็บแอปพลิเคชันและ Landing Page ให้กับแบรนด์ชั้นนำ เน้นโครงสร้างที่ Clean & Minimal</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2022 - 2024</div>
+                    <h3 class="timeline-title">Frontend Developer</h3>
+                    <p class="timeline-desc">พัฒนาหน้าเว็บไซต์ด้วย HTML, CSS และ JavaScript ควบคุมคุณภาพสไตล์และแอนิเมชันการเลื่อนหน้าจอ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2 class="section-title">My Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-card">
+                <div class="portfolio-img">ภาพตัวอย่างผลงาน 1</div>
+                <div class="portfolio-info">
+                    <h3>E-Commerce Web Design</h3>
+                    <p>ออกแบบหน้าเว็บร้านค้าออนไลน์สไตล์ Warm & Cozy รองรับสัดส่วนแสดงผลทุกหน้าจอ</p>
+                    <a href="#" class="ghost-btn">ดูรายละเอียด</a>
+                </div>
+            </div>
+            <div class="portfolio-card">
+                <div class="portfolio-img">ภาพตัวอย่างผลงาน 2</div>
+                <div class="portfolio-info">
+                    <h3>Corporate Landing Page</h3>
+                    <p>ผลงานออกแบบเว็บหน้าเดียวสไตล์คลีน สบายตา พร้อมแอนิเมชันสไลด์นุ่มนวล</p>
+                    <a href="#" class="ghost-btn">ดูรายละเอียด</a>
+                </div>
+            </div>
+            <div class="portfolio-card">
+                <div class="portfolio-img">ภาพตัวอย่างผลงาน 3</div>
+                <div class="portfolio-info">
+                    <h3>Mobile Application UI</h3>
+                    <p>ดีไซน์แอปพลิเคชันแนวไลฟ์สไตล์ ใช้ชุดสีครีม-ส้มพีช ที่เป็นมิตรต่อสายตาผู้ใช้งาน</p>
+                    <a href="#" class="ghost-btn">ดูรายละเอียด</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนติดต่อ -->
+        <div class="contact-info">
+            <h2>ช่องทางการติดต่อ (Contact)</h2>
+            <p>📧 อีเมล: <a href="mailto:69319033009@utc.ac.th">69319033009@utc.ac.th</a></p>
+            <p>📞 เบอร์โทร: 09x-xxx-xxxx</p>
+            <p>🌐 เว็บไซต์/โซเชียล: <a href="#" target="_blank">ลิงก์ของคุณ</a></p>
+        </div>
+
+    </div>
+
+</body>
+</html>
